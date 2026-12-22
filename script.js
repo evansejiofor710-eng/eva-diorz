@@ -39,3 +39,18 @@ if(shareButton){
     }catch(error){if(error.name!=='AbortError'&&shareFeedback)shareFeedback.textContent='You can share the website using your browser menu.';}
   });
 }
+
+
+// Progressive page polish: reading progress and graceful image fallbacks.
+const progressBar=document.querySelector('#readingProgress');
+function updateReadingProgress(){
+  if(!progressBar)return;
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+updateReadingProgress();
+document.querySelectorAll('.hero-portrait,.artist-portrait,.release-art img').forEach(image=>{
+  image.addEventListener('error',()=>{image.hidden=true;}, {once:true});
+});
