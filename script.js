@@ -19,3 +19,8 @@ async function loadArtistContent(){
   }catch(error){console.warn('Artist content could not be loaded.',error)}
 }
 loadArtistContent();
+
+
+// Keep the footer year current and enhance in-page navigation.
+const yearNode=document.querySelector('#year');
+if(yearNode)yearNode.textContent=String(new Date().getFullYear());
