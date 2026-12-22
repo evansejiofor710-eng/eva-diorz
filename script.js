@@ -54,3 +54,23 @@ updateReadingProgress();
 document.querySelectorAll('.hero-portrait,.artist-portrait,.release-art img').forEach(image=>{
   image.addEventListener('error',()=>{image.hidden=true;}, {once:true});
 });
+
+
+// Branded entry screen: release the page even if an asset is slow.
+(function(){
+ const loader=document.getElementById('siteLoader');
+ const hide=()=>{if(loader){loader.classList.add('is-hidden');window.setTimeout(()=>loader.remove(),550);}};
+ if(document.readyState==='complete')window.setTimeout(hide,650);
+ else window.addEventListener('load',()=>window.setTimeout(hide,500),{once:true});
+ window.setTimeout(hide,3500);
+})();
+
+// Remember privacy choice locally; no analytics or advertising cookies are currently set.
+(function(){
+ const panel=document.getElementById('cookieConsent');if(!panel)return;
+ let saved=null;try{saved=localStorage.getItem('evaDiorzCookieChoice');}catch(error){}
+ if(!saved)panel.hidden=false;
+ function choose(value){try{localStorage.setItem('evaDiorzCookieChoice',JSON.stringify({choice:value,updatedAt:new Date().toISOString()}));}catch(error){}panel.hidden=true;}
+ document.getElementById('acceptCookies')?.addEventListener('click',()=>choose('accepted'));
+ document.getElementById('rejectCookies')?.addEventListener('click',()=>choose('essential-only'));
+})();
