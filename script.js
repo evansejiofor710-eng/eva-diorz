@@ -24,3 +24,18 @@ loadArtistContent();
 // Keep the footer year current and enhance in-page navigation.
 const yearNode=document.querySelector('#year');
 if(yearNode)yearNode.textContent=String(new Date().getFullYear());
+
+
+// Native share with a clipboard fallback.
+const shareButton=document.querySelector('#shareArtist');
+const shareFeedback=document.querySelector('#shareFeedback');
+if(shareButton){
+  shareButton.addEventListener('click',async()=>{
+    const shareData={title:'Eva Diorz | More Than Music',text:'Discover the music and follow Eva Diorz.',url:window.location.href};
+    try{
+      if(navigator.share){await navigator.share(shareData);if(shareFeedback)shareFeedback.textContent='Thanks for sharing Eva Diorz.';}
+      else if(navigator.clipboard){await navigator.clipboard.writeText(shareData.url);if(shareFeedback)shareFeedback.textContent='Website link copied. Share it with a friend.';}
+      else if(shareFeedback){shareFeedback.textContent='Copy the website address from your browser to share.';}
+    }catch(error){if(error.name!=='AbortError'&&shareFeedback)shareFeedback.textContent='You can share the website using your browser menu.';}
+  });
+}
